@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Akash ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(180deg,#ffccd5,#ff8fab);
+    overflow:hidden;
+    color:white;
+    text-align:center;
+}
+
+.page{
+    display:none;
+    height:100vh;
+    padding:20px;
+    box-sizing:border-box;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.active{
+    display:flex;
+}
+
+button{
+    padding:12px 24px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    margin:8px;
+    cursor:pointer;
+    background:white;
+    color:#ff4d6d;
+    font-weight:bold;
+}
+
+#no{
+    position:relative;
+}
+
+.heart{
+    position:fixed;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100px);
+    }
+}
+
+.big{
+    font-size:90px;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.15);
+    }
+}
+
+.gallery{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+    max-width:900px;
+}
+
+.gallery img{
+    width:180px;
+    height:240px;
+    object-fit:cover;
+    border:8px solid white;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<div id="p1" class="page active">
+    <h1>🐱 Hey Akash! 🌹</h1>
+    <h2>I made something special for you ❤️</h2>
+    <p>Will you open it? 🥺</p>
+
+    <div>
+        <button onclick="nextP()">Yes 💖</button>
+        <button id="no">No 🙈</button>
+    </div>
+</div>
+
+<div id="p2" class="page">
+    <h1>🎂 Happiest Birthday To My Love ❤️</h1>
+    <p>May your day be filled with happiness, roses 🌹 and sunshine 🌻</p>
+
+    <button onclick="nextP()">Open My Letter 💌</button>
+</div>
+
+<div id="p3" class="page">
+    <div style="max-width:800px; line-height:1.8;">
+        <h2>💌 For Akash</h2>
+
+        <p>
+        Happiest Birthday to my love !! I love you so much ❤️,
+        this isn't only your special day it's a special day for me too,
+        thank God he sent an angel for me.
+        I hope you will have the best day ahead.
+        I want you to get all the happiness and love 😘.
+        You are my precious person 🌷.
+        I don't know how my life would be without you!
+        I don't want a life without you.
+        I'm just so so so so so happy right now to have you!!
+        I wish we get to celebrate a lot of birthdays of yours in the future.
+        Have a really lovely day my kuchupuchuuuuu bubu 💋.
+        You are the light of my life baby ✨.
+        Thank you for being with me always,
+        thank you for your support and thank you for being so caring about me,
+        thank you for your kindness and gentleness 🎀,
+        you are the best gift I have ever received 🎁🫶🏻.
+        I hope I could add some happiness into your life 🫂
+        </p>
+    </div>
+
+    <button onclick="nextP()">Our Memories 📸</button>
+</div>
+
+<div id="p4" class="page">
+    <h2>📸 Our Favorite Memories ❤️</h2>
+
+    <div class="gallery">
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+        <img src="photo4.jpg">
+        <img src="photo5.jpg">
+    </div>
+
+    <br>
+
+    <button onclick="nextP()">Final Surprise 🎁</button>
+</div>
+
+<div id="p5" class="page">
+    <div class="big">❤️</div>
+
+    <h1>I Love You Akash ❤️</h1>
+
+    <p>
+        From this little cutie 👶
+        <br>
+        to the man I love today ❤️
+    </p>
+
+    <p>
+        You are the best gift I have ever received 🎁🫶🏻
+    </p>
+
+    <h2>Forever yours, Tanvi ❤️</h2>
+</div>
+
+<script>
+
+let p = 1;
+
+function nextP(){
+    document.getElementById("p"+p).classList.remove("active");
+    p++;
+    document.getElementById("p"+p).classList.add("active");
+}
+
+const no = document.getElementById("no");
+
+no.onmouseover = () => {
+    no.style.left = (Math.random()*250-125) + "px";
+    no.style.top = (Math.random()*150-75) + "px";
+}
+
+for(let i=0;i<40;i++){
+
+    let d = document.createElement("div");
+
+    d.className = "heart";
+
+    d.innerHTML = Math.random() > 0.5 ? "❤️" : "🌹";
+
+    d.style.left = Math.random()*100 + "vw";
+
+    d.style.animationDuration =
+        (5 + Math.random()*5) + "s";
+
+    document.body.appendChild(d);
+}
+
+</script>
+
+</body>
+</html>
